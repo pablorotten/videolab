@@ -127,6 +127,38 @@ do not improvise a different format.
 - `video.json` remains the source of truth for beats; the project's code is the
   source of truth for everything else in that video.
 
+## Recording a screencast — ALWAYS ask about review first
+
+**Before recording any screencast**, ask the human: "Do you want to review the
+raw recording before I edit it?" This is a hard rule, not a suggestion.
+
+- **Human says no**: record, review the raw yourself (check card order,
+  playback, framing, no stale/replayed frames, no consent dialogs), then go
+  straight to editing. No render until the edit itself is approved.
+- **Human says yes**: the moment `record` finishes, **stop**. Do not compose,
+  do not render, do not "just make the keys while you are here" — show the raw
+  (path + open it in VLC when asked) and wait for explicit approval. Only
+  continue to editing after the human says the recording is good.
+
+If the human does not answer, assume **yes**: an unreviewed screencast is never
+a reason to rush forward. Every take is a snapshot-worthy artifact; say where
+the raw is.
+
+## The mouse / pointer
+
+`cursor` is **false by default** in new videos: headless Chromium paints no
+pointer, so the raw screencast is clean. The human chooses where the mouse
+lives, and the agent never decides on their behalf:
+
+- **In the screencast**: `cursor: true` in `video.json` before recording.
+  It burns the pointer into the pixels; it cannot be removed afterwards.
+- **In post-production** (default): keep `cursor: false`, record a mouse-track
+  alongside the flow (positions/timestamps relative to the footage), and draw
+  the pointer as a Remotion overlay in the video's own `studio/src`. This
+  keeps the footage clean and makes the pointer editable without re-recording.
+  It also avoids the stale-arrow artifact when the real pointer enters an
+  embedded iframe — there is only one overlay, always on top.
+
 ## Preview before composing
 
 `studio` prepares `render/footage.mp4` and `render/props.json` and opens Remotion
